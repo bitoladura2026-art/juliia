@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Julia 💙</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* FUNDO ESTRELAS */
+
+.estrelas{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.estrela{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:piscar 2s infinite alternate;
+}
+
+@keyframes piscar{
+from{opacity:0.3}
+to{opacity:1}
+}
+
+/* INTRO */
+
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+perspective:400px;
+z-index:10;
+}
+
+#introTexto{
+font-size:28px;
+width:70%;
+line-height:40px;
+color:#00bfff;
+animation:subir 10s linear forwards;
+}
+
+@keyframes subir{
+0%{
+transform:rotateX(25deg) translateY(400px);
+}
+100%{
+transform:rotateX(25deg) translateY(-1200px);
+opacity:0;
+}
+}
+
+/* SITE */
+
+.container{
+display:none;
+padding:20px;
+}
+
+/* FOTO */
+
+img {
+width:280px;
+border-radius:20px;
+box-shadow:0 0 25px #00bfff;
+animation:flutuar 4s infinite ease-in-out;
+filter:drop-shadow(0 0 15px red);
+}
+
+@keyframes flutuar{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+/* TEXTO */
+
+h1{
+font-size:40px;
+margin-top:20px;
+}
+
+p{
+font-size:20px;
+}
+
+/* CONTADOR */
+
+#contador{
+font-size:22px;
+color:#00bfff;
+margin:20px;
+display:none;
+}
+
+/* BOTÕES */
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:10px;
+}
+
+#sim{
+background:#00bfff;
+color:white;
+}
+
+#nao{
+background:#ff4d4d;
+color:white;
+position:absolute;
+}
+
+/* CORAÇÕES SUBINDO */
+
+.coracao{
+position:absolute;
+font-size:18px;
+animation:subirCoracao 6s linear infinite;
+}
+
+@keyframes subirCoracao{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+50%{opacity:1}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+/* EXPLOSÃO */
+
+.explosao{
+position:absolute;
+font-size:35px;
+animation:boom 1s forwards;
+}
+
+@keyframes boom{
+0%{
+transform:scale(0);
+opacity:1;
+}
+100%{
+transform:scale(4);
+opacity:0;
+}
+}
+
+/* TELA FINAL */
+
+#telaFinal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(180deg,#000428,#004e92);
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:20;
+}
+
+#telaFinal h1{
+font-size:50px;
+color:#00bfff;
+}
+
+/* ANEL */
+
+.anel{
+font-size:80px;
+margin:20px;
+animation:rodarAnel 4s infinite linear, brilho 2s infinite alternate;
+}
+
+@keyframes rodarAnel{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+@keyframes brilho{
+from{filter:drop-shadow(0 0 5px gold)}
+to{filter:drop-shadow(0 0 20px gold)}
+}
+
+.coracoesFinais{
+font-size:40px;
+margin-top:20px;
+animation:pulsar 1.5s infinite;
+}
+
+@keyframes pulsar{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="estrelas" id="estrelas"></div>
+
+<!-- INTRO -->
+
+<div id="intro">
+
+<div id="introTexto">
+
+Julia... 💙
+
+Desde que você apareceu na minha vida,
+meus dias ficaram mais felizes.
+
+Cada conversa,
+cada sorriso,
+cada momento com você...
+
+me fez perceber uma coisa.
+
+Eu te encontrei...
+e não quero mais te perder.
+
+</div>
+
+</div>
+
+<!-- MUSICA -->
+
+<audio id="musica" loop>
+<source src="eu_te_encontrei.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SITE -->
+
+<div class="container" id="site">
+
+<img src="julia.jpg">
+
+<h1>Julia 💙</h1>
+
+<p>Eu te encontrei...</p>
+<p>e quero viver muitos momentos ao seu lado.</p>
+
+<div id="contador"></div>
+
+<h2>Quer namorar comigo?</h2>
+
+<button id="sim">SIM 💙</button>
+<button id="nao">NÃO</button>
+
+</div>
+
+<!-- TELA FINAL -->
+
+<div id="telaFinal">
+
+<h1>💙 Julia disse SIM 💙</h1>
+
+<div class="anel">💍</div>
+
+<p>Hoje começa um novo capítulo da nossa história.</p>
+
+<p>Eu te encontrei e agora é oficial 💙</p>
+
+<div class="coracoesFinais">💙💙💙💙💙</div>
+
+</div>
+
+<script>
+
+/* ESTRELAS */
+
+for(let i=0;i<150;i++){
+
+let estrela=document.createElement("div")
+
+estrela.className="estrela"
+
+estrela.style.left=Math.random()*100+"vw"
+estrela.style.top=Math.random()*100+"vh"
+
+document.getElementById("estrelas").appendChild(estrela)
+
+}
+
+/* INTRO */
+
+setTimeout(()=>{
+
+document.getElementById("intro").style.display="none"
+document.getElementById("site").style.display="block"
+document.getElementById("musica").play()
+
+},10000)
+
+/* BOTÃO NÃO FUGINDO */
+
+let nao=document.getElementById("nao")
+
+nao.addEventListener("mouseover",function(){
+
+let x=Math.random()*(window.innerWidth-100)
+let y=Math.random()*(window.innerHeight-50)
+
+nao.style.left=x+"px"
+nao.style.top=y+"px"
+
+})
+
+/* CONTADOR */
+
+let inicio=new Date("2025-01-01")
+
+function atualizar(){
+
+let agora=new Date()
+
+let diff=agora-inicio
+
+let dias=Math.floor(diff/(1000*60*60*24))
+let horas=Math.floor((diff/(1000*60*60))%24)
+let minutos=Math.floor((diff/1000/60)%60)
+let segundos=Math.floor((diff/1000)%60)
+
+document.getElementById("contador").innerHTML=
+dias+" dias "+
+horas+" horas "+
+minutos+" minutos "+
+segundos+" segundos pensando em você 💙"
+
+}
+
+setInterval(atualizar,1000)
+
+/* CORAÇÕES */
+
+function criarCoracao(){
+
+let c=document.createElement("div")
+
+c.className="coracao"
+
+c.innerHTML="💙"
+
+c.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(c)
+
+setTimeout(()=>{c.remove()},6000)
+
+}
+
+setInterval(criarCoracao,400)
+
+/* BOTÃO SIM */
+
+let sim=document.getElementById("sim")
+
+sim.onclick=function(){
+
+document.getElementById("contador").style.display="block"
+
+for(let i=0;i<60;i++){
+
+let e=document.createElement("div")
+
+e.className="explosao"
+e.innerHTML="💙"
+
+e.style.left=(window.innerWidth/2)+"px"
+e.style.top=(window.innerHeight/2)+"px"
+
+document.body.appendChild(e)
+
+setTimeout(()=>{e.remove()},1000)
+
+}
+
+setTimeout(()=>{
+
+document.getElementById("telaFinal").style.display="flex"
+
+},1200)
+
+}
+ 
+document.body.addEventListener('click', function() {
+    let musica = document.getElementById("musica");
+    if (musica.paused) {
+        musica.play();
+    }
+}, { once: true });
+
+</script>
+
+</body>
+</html>
